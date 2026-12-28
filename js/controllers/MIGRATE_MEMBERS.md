@@ -6,6 +6,8 @@
 
 In the [Firebase Console](https://console.firebase.google.com), open `mitmuses-8c97c-restore` → **Realtime Database** → ⋮ menu → **Export JSON**.
 
+Return to **Realtime Database** tab → **Rules** and then update  ".write" to be set to `true`. Make sure to set it back to false after finishing (for security reasons).
+
 ## 2. Open the console
 
 1. Go to the site's **members** page and wait for both the members and alumni lists to appear.
