@@ -47,6 +47,33 @@ angular.element('#members').scope().sortAlumni()
 
 Wait 5 seconds and refresh. Everyone you moved should appear once under Alumni and no longer under members.
 
+## Adding a new member
+
+1. Add their headshot to `img/headshots/` and push it. The `photo` path must match the filename exactly, including capitals.
+2. Do steps 1 and 2 above (back up, set ".write" to `true`, open the console).
+3. Run this once per person, with their details:
+
+```js
+angular.element('#members').scope().members.$add({
+  name: 'Jane Doe',
+  year: 2030,
+  major: 'Computer Science',
+  photo: '/img/headshots/jane.jpg',
+  positions: ['Treasurer', 'Social Chair'],
+  other_activities: ['Dance', 'Tennis']
+}).then(() => console.log('added'), console.error)
+```
+
+Leave out `positions` or `other_activities` if they have none. It prints `added` once saved.
+
+4. To sort members by year and name, refresh, let the lists load, then run:
+
+```js
+angular.element('#members').scope().sortMembers()
+```
+
+5. Set ".write" back to `false`.
+
 ## Fixing problems
 
 | Problem | Fix |
